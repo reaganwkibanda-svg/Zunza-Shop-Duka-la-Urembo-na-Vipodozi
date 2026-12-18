@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZUNZA SHOP — Duka la Urembo na Vipodozi</title>
+
+  <!-- Distinctive Editorial Beauty Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bricolage Grotesque"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            sun: {
+              100: '#FFF7CC',
+              200: '#FFEE94',
+              300: '#FFE24D',
+              400: '#FFD60A', // SIGNATURE NORMAL YELLOW
+              500: '#F5C400',
+              600: '#C99E00',
+            },
+            plum: {
+              950: '#120610',
+              900: '#1D0A1A',
+              800: '#2E1128',
+              700: '#4A193F',
+              600: '#6E245C',
+              500: '#9B3078',
+            },
+            cream: {
+              50: '#FFFCF2',
+              100: '#FFF7DC',
+              200: '#F5E7B8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       ZUNZA SHOP — SIGNATURE NORMAL YELLOW + DEEP PLUM / WARM CREAM
+       100% NEW MOTION ENGINE (Bento Spring, 3D Flip, Iris Wipe, Shelf Loader)
+       ===================================================================== */
+    :root {
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+      --yellow: #FFD60A;
+      --bg: #FFFCF2;
+      --surface: rgba(255, 255, 255, 0.90);
+      --ink: #1D0A1A;
+      --muted: #5C4355;
+      --border: rgba(29, 10, 26, 0.14);
+    }
+
+    html.dark {
+      --bg: #120610;
+      --surface: rgba(34, 12, 30, 0.86);
+      --ink: #FFFDF5;
+      --muted: #DFC8D8;
+      --border: rgba(255, 214, 10, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      transition: background-color 0.45s var(--ease-silk), color 0.45s var(--ease-silk);
+    }
+
+    /* Yellow Dotted Progress Rail */
+    #progress-rail {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      z-index: 9900;
+      background: rgba(255, 214, 10, 0.16);
+    }
+    #progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #9B3078, #FFD60A, #FFEE94);
+      border-radius: 0 999px 999px 0;
+      box-shadow: 0 0 18px rgba(255, 214, 10, 0.9);
+      transition: width 0.08s linear;
+    }
+
+    /* Ambient Mesh Backgrounds */
+    .dark .zunza-bg {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 214, 10, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 88% 12%, rgba(155, 48, 120, 0.34) 0%, transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(255, 214, 10, 0.14) 0%, transparent 45%),
+        #120610;
+    }
+    html:not(.dark) .zunza-bg {
+      background:
+        radial-gradient(circle at 10% 15%, rgba(255, 214, 10, 0.38) 0%, transparent 42%),
+        radial-gradient(circle at 90% 12%, rgba(155, 48, 120, 0.16) 0%, transparent 40%),
+        #FFFCF2;
+    }
+
+    .z-card {
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--border);
+      transition: transform 0.38s var(--ease-spring), border-color 0.3s ease, box-shadow 0.38s var(--ease-silk), background-color 0.4s ease;
+    }
+
+    /* ---------- 1. NEW SHELF + HAND GRABBING COSMETICS PRELOADER ---------- */
+    #shelf-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 42%, #2E1128 0%, #120610 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      clip-path: circle(150% at 50% 50%);
+      transition: clip-path 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.5s ease;
+    }
+    #shelf-preloader.iris-out {
+      clip-path: circle(0% at 50% 50%);
+      pointer-events: none;
+    }
+
+    /* Hand reaches in, grabs the center yellow serum bottle, and lifts it */
+    .grab-hand {
+      transform-origin: 180px 30px;
+      animation: handReachGrab 2.6s ease-in-out infinite;
+    }
+    @keyframes handReachGrab {
+      0%   { transform: translate(55px, -48px) rotate(-14deg); }
+      28%  { transform: translate(0px, 0px) rotate(0deg); }
+      52%  { transform: translate(0px, -2px) rotate(-2deg); }
+      82%  { transform: translate(42px, -42px) rotate(-10deg); }
+      100% { transform: translate(55px, -48px) rotate(-14deg); }
+    }
+    .grabbed-bottle {
+      animation: bottleLift 2.6s ease-in-out infinite;
+    }
+    @keyframes bottleLift {
+      0%, 30% { transform: translate(0px, 0px) rotate(0deg); }
+      48%     { transform: translate(0px, -4px) rotate(-2deg); }
+      82%     { transform: translate(42px, -42px) rotate(-10deg); opacity: 1; }
+      95%     { transform: translate(52px, -48px) rotate(-12deg); opacity: 0; }
+      100%    { transform: translate(0px, 0px) rotate(0deg); opacity: 0; }
+    }
+    .shelf-bottle-idle {
+      animation: bottlePulse 2.4s ease-in-out infinite;
+    }
+    @keyframes bottlePulse {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(-2.5px); }
+    }
+
+    /* ---------- 2. IRIS CIRCLE PAGE TRANSITION (NEW!) ---------- */
+    #iris-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 9400;
+      pointer-events: none;
+      background: #FFD60A;
+      clip-path: circle(0% at 50% 50%);
+      transition: clip-path 0.52s cubic-bezier(0.77, 0, 0.175, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #iris-transition.expand { clip-path: circle(150% at 50% 50%); }
+
+    .view-panel { display: none; }
+    .view-panel.active {
+      display: block;
+      animation: panelBounceIn 0.58s var(--ease-spring) forwards;
+    }
+    @keyframes panelBounceIn {
+      0%   { opacity: 0; transform: translateY(28px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ---------- 3. ADDICTIVE JELLY / SPARKLE PRESS ANIMATIONS ---------- */
+    .btn-pop {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease, filter 0.2s ease;
+    }
+    .btn-pop:hover { transform: translateY(-4px) scale(1.045); }
+    .btn-pop:active {
+      transform: scale(0.91) rotate(-1deg);
+      transition-duration: 0.09s;
+    }
+
+    /* Star Sparkle Click Particles */
+    .spark {
+      position: fixed;
+      width: 10px; height: 10px;
+      pointer-events: none;
+      z-index: 9995;
+      border-radius: 999px;
+      background: #FFD60A;
+      box-shadow: 0 0 12px #FFD60A;
+      animation: sparkFly 0.65s var(--ease-silk) forwards;
+    }
+    @keyframes sparkFly {
+      0%   { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    /* Unique Social Media Brand Buttons */
+    .soc-wa {
+      background: linear-gradient(135deg, #25D366, #075E54);
+      color: #fff;
+      box-shadow: 0 10px 26px -6px rgba(37, 211, 102, 0.65);
+    }
+    .soc-ig {
+      background: linear-gradient(135deg, #F58529, #DD2A7B 50%, #8134AF);
+      color: #fff;
+      box-shadow: 0 10px 26px -6px rgba(221, 42, 123, 0.65);
+    }
+    .soc-tt {
+      background: #09090D;
+      color: #fff;
+      border: 1.5px solid #25F4EE;
+      box-shadow: -4px 0 16px rgba(37,244,238,0.5), 4px 0 16px rgba(254,44,85,0.5);
+    }
+    .soc-x {
+      background: #141418;
+      color: #fff;
+      border: 1.5px solid rgba(255,214,10,0.6);
+      box-shadow: 0 10px 26px -6px rgba(255,214,10,0.35);
+    }
+
+    /* ---------- 4. 3D TILT & SCROLL REVEAL (NEW!) ---------- */
+    .anim-flip { opacity: 0; transform: perspective(900px) rotateX(18deg) translateY(36px); transition: all 0.8s var(--ease-spring); }
+    .anim-pop  { opacity: 0; transform: scale(0.84) rotate(-2deg); transition: all 0.72s var(--ease-spring); }
+    .anim-slide-l { opacity: 0; transform: translateX(-44px); transition: all 0.78s var(--ease-silk); }
+    .anim-slide-r { opacity: 0; transform: translateX(44px); transition: all 0.78s var(--ease-silk); }
+    .shown { opacity: 1 !important; transform: perspective(900px) rotateX(0) translate(0,0) scale(1) rotate(0deg) !important; }
+
+    /* Product Card Bounce + Image Zoom */
+    .cos-card {
+      transition: transform 0.36s var(--ease-spring), box-shadow 0.36s var(--ease-silk), border-color 0.25s ease;
+    }
+    .cos-card:hover {
+      transform: translateY(-9px) scale(1.02);
+      border-color: #FFD60A;
+      box-shadow: 0 24px 48px -12px rgba(255, 214, 10, 0.38);
+    }
+    .cos-card img { transition: transform 0.65s var(--ease-silk); }
+    .cos-card:hover img { transform: scale(1.1) rotate(1deg); }
+
+    /* Ticker Ribbon */
+    .ticker {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 24s linear infinite;
+    }
+    .ticker:hover { animation-play-state: paused; }
+    @keyframes tickerMove { to { transform: translateX(-50%); } }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-sun-400 selection:text-plum-950">
+
+  <!-- Progress Rail -->
+  <div id="progress-rail"><div id="progress-fill"></div></div>
+
+  <!-- =====================================================================
+       1. COSMETICS ON SHELF + HAND GRABBING PRELOADER
+       ===================================================================== -->
+  <div id="shelf-preloader" aria-label="Loading Zunza Shop">
+    <div class="text-center px-6">
+      <svg class="w-72 h-52 mx-auto drop-shadow-[0_14px_35px_rgba(255,214,10,0.35)]" viewBox="0 0 280 200" fill="none">
+        <!-- Warm Backlight Glow -->
+        <circle cx="140" cy="100" r="78" fill="#FFD60A" fill-opacity="0.12"/>
+
+        <!-- Display Shelf -->
+        <rect x="28" y="146" width="224" height="12" rx="6" fill="#FFD60A"/>
+        <rect x="36" y="158" width="208" height="5" rx="2.5" fill="#9B3078"/>
+
+        <!-- Left Bottle (Pink Serum) -->
+        <g class="shelf-bottle-idle" style="animation-delay:0.1s">
+          <rect x="54" y="96" width="32" height="50" rx="8" fill="#E879A8" stroke="#FFF7CC" stroke-width="1.5"/>
+          <rect x="63" y="84" width="14" height="12" rx="3" fill="#FFD60A"/>
+          <rect x="60" y="110" width="20" height="20" rx="3" fill="#FFFDF5" fill-opacity="0.88"/>
+        </g>
+
+        <!-- Cream Jar -->
+        <g class="shelf-bottle-idle" style="animation-delay:0.35s">
+          <rect x="96" y="118" width="34" height="28" rx="7" fill="#FFF7CC" stroke="#FFD60A" stroke-width="1.5"/>
+          <rect x="94" y="112" width="38" height="8" rx="3" fill="#9B3078"/>
+        </g>
+
+        <!-- CENTER GRABBED BOTTLE (Signature Yellow Glow Serum) -->
+        <g class="grabbed-bottle">
+          <rect x="140" y="82" width="36" height="64" rx="10" fill="#FFD60A" stroke="#FFFDF5" stroke-width="2"/>
+          <rect x="150" y="66" width="16" height="16" rx="3" fill="#1D0A1A" stroke="#FFD60A" stroke-width="1.5"/>
+          <rect x="155" y="54" width="6" height="12" rx="3" fill="#FFF7CC"/>
+          <rect x="146" y="102" width="24" height="24" rx="4" fill="#1D0A1A"/>
+          <text x="158" y="118" text-anchor="middle" fill="#FFD60A" font-size="11" font-weight="800" font-family="sans-serif">Z</text>
+        </g>
+
+        <!-- Right Perfume Bottle -->
+        <g class="shelf-bottle-idle" style="animation-delay:0.6s">
+          <rect x="192" y="100" width="36" height="46" rx="9" fill="#9B3078" stroke="#FFD60A" stroke-width="1.5"/>
+          <rect x="203" y="88" width="14" height="12" rx="2" fill="#FFD60A"/>
+          <circle cx="210" cy="123" r="8" fill="#FFD60A" fill-opacity="0.85"/>
+        </g>
+
+        <!-- Hand Reaching In & Grabbing Center Bottle -->
+        <g class="grab-hand">
+          <path d="M230 16C205 26 184 44 168 68" stroke="#F0C29E" stroke-width="14" stroke-linecap="round"/>
+          <!-- Fingers wrapping around bottle neck -->
+          <rect x="142" y="66" width="28" height="13" rx="6.5" fill="#F0C29E" stroke="#D8A07A" stroke-width="1"/>
+          <rect x="146" y="77" width="26" height="11" rx="5.5" fill="#E6B28D"/>
+          <!-- Gold Nail Polish Sparkle -->
+          <circle cx="146" cy="72" r="2.5" fill="#FFD60A"/>
+        </g>
+      </svg>
+
+      <h1 class="font-display text-5xl font-extrabold tracking-tight text-sun-400">ZUNZA SHOP</h1>
+      <p class="text-sm font-medium tracking-[0.22em] text-sun-100 mt-1 mb-5">Duka la urembo na vipodozi</p>
+
+      <div class="w-56 h-2 mx-auto rounded-full bg-white/10 overflow-hidden border border-sun-400/40">
+        <div id="shelf-bar" class="h-full w-0 bg-gradient-to-r from-plum-500 via-sun-400 to-sun-100 transition-all duration-100"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. IRIS CIRCLE PAGE TRANSITION
+       ===================================================================== -->
+  <div id="iris-transition">
+    <div class="text-center text-plum-950">
+      <p id="iris-label" class="font-display text-5xl font-extrabold tracking-tight uppercase"></p>
+      <p class="text-sm font-bold tracking-[0.25em] uppercase mt-1 opacity-80">Zunza Shop</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       3. NAVBAR (ZUNZA SHOP BIG + Duka la urembo na vipodozi SMALL & CLEAR)
+       ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3">
+    <nav class="max-w-7xl mx-auto z-card rounded-2xl px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-2xl">
+      <button type="button" onclick="go('home')" class="btn-pop flex items-center gap-3 text-left">
+        <div id="logo-slot" class="w-11 h-11 rounded-2xl bg-sun-400 text-plum-950 font-display font-extrabold text-2xl flex items-center justify-center shadow-[0_6px_20px_rgba(255,214,10,0.55)] shrink-0">Z</div>
+        <div class="leading-none">
+          <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-plum-950 dark:text-sun-400 block">ZUNZA SHOP</span>
+          <span class="text-[11px] sm:text-xs font-semibold text-plum-600 dark:text-sun-100/90 block mt-0.5">Duka la urembo na vipodozi</span>
+        </div>
+      </button>
+
+      <!-- Desktop Quick Links -->
+      <div class="hidden lg:flex items-center gap-5 text-xs font-extrabold uppercase tracking-wider">
+        <button type="button" onclick="go('home')" data-i18n="nav_home" class="hover:text-sun-500">Home</button>
+        <button type="button" onclick="go('collection')" data-i18n="nav_collection" class="hover:text-sun-500">Collection</button>
+        <button type="button" onclick="go('gallery')" data-i18n="nav_gallery" class="hover:text-sun-500">Gallery</button>
+        <button type="button" onclick="go('about')" data-i18n="nav_about" class="hover:text-sun-500">About</button>
+        <button type="button" onclick="go('testimonials')" data-i18n="nav_testimonials" class="hover:text-sun-500">Testimonials</button>
+        <button type="button" onclick="go('contact')" data-i18n="nav_contact" class="hover:text-sun-500">Contacts</button>
+      </div>
+
+      <!-- Signature Controls -->
+      <div class="flex items-center gap-2">
+        <button id="lang-btn" type="button" class="btn-pop px-2.5 py-1.5 rounded-xl bg-sun-400 text-plum-950 text-xs font-extrabold">EN</button>
+        <button id="theme-btn" type="button" aria-label="Theme" class="btn-pop p-2 rounded-xl border border-sun-400/50 bg-sun-400/15 text-plum-900 dark:text-sun-300">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button id="bag-btn" type="button" class="btn-pop flex items-center gap-1.5 px-3 py-2 rounded-xl bg-plum-900 dark:bg-sun-400 text-sun-400 dark:text-plum-950 text-xs font-extrabold">
+          <span>🛍</span><span id="bag-num">0</span>
+        </button>
+        <button id="menu-open" type="button" aria-label="Menu" class="btn-pop p-2 rounded-xl bg-sun-400 text-plum-950">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h12"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       4. SIGNATURE HAMBURGER DRAWER (Dedicated Categories)
+       ===================================================================== -->
+  <div id="menu-ov" class="fixed inset-0 z-[90] hidden bg-plum-950/75 backdrop-blur-sm"></div>
+  <aside id="menu-drawer" class="fixed top-0 right-0 bottom-0 z-[95] w-80 max-w-[88vw] bg-cream-50 dark:bg-plum-950 border-l-2 border-sun-400 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-sun-400/30 flex items-center justify-between">
+      <div>
+        <p class="font-display font-extrabold text-2xl text-plum-950 dark:text-sun-400 leading-none">ZUNZA SHOP</p>
+        <p class="text-xs font-semibold text-plum-600 dark:text-sun-100 mt-1">Duka la urembo na vipodozi</p>
+      </div>
+      <button id="menu-close" type="button" class="btn-pop w-9 h-9 rounded-xl bg-sun-400 text-plum-950 font-extrabold">✕</button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-2.5">
+      <button type="button" onclick="go('home');closeMenu()" class="btn-pop w-full text-left px-4 py-3 rounded-2xl z-card font-display font-bold text-lg flex justify-between"><span data-i18n="nav_home">Home</span><span>✦</span></button>
+      <button type="button" onclick="go('collection');closeMenu()" class="btn-pop w-full text-left px-4 py-3 rounded-2xl bg-sun-400 text-plum-950 font-display font-bold text-lg flex justify-between shadow-md"><span data-i18n="nav_collection">Collection</span><span>→</span></button>
+      <button type="button" onclick="go('gallery');closeMenu()" class="btn-pop w-full text-left px-4 py-3 rounded-2xl z-card font-display font-bold text-lg flex justify-between"><span data-i18n="nav_gallery">Gallery</span><span>→</span></button>
+      <button type="button" onclick="go('about');closeMenu()" class="btn-pop w-full text-left px-4 py-3 rounded-2xl z-card font-display font-bold text-lg flex justify-between"><span data-i18n="nav_about">About</span><span>→</span></button>
+      <button type="button" onclick="go('testimonials');closeMenu()" class="btn-pop w-full text-left px-4 py-3 rounded-2xl z-card font-display font-bold text-lg flex justify-between"><span data-i18n="nav_testimonials">Testimonials</span><span>→</span></button>
+      <button type="button" onclick="go('contact');closeMenu()" class="btn-pop w-full text-left px-4 py-3 rounded-2xl z-card font-display font-bold text-lg flex justify-between"><span data-i18n="nav_contact">Contacts</span><span>→</span></button>
+
+      <div class="pt-4 grid grid-cols-2 gap-2">
+        <button type="button" onclick="toggleLang()" class="btn-pop py-2.5 rounded-xl bg-sun-400/20 border border-sun-400 text-xs font-extrabold" data-i18n="sw_lang">Kiswahili / EN</button>
+        <button type="button" onclick="toggleTheme()" class="btn-pop py-2.5 rounded-xl z-card text-xs font-extrabold" data-i18n="sw_theme">Dark / Light</button>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-sun-400/25 grid grid-cols-2 gap-2">
+      <button type="button" onclick="openWA(T[lang].wa_hi)" class="btn-pop soc-wa py-2.5 rounded-xl text-xs font-extrabold">WhatsApp</button>
+      <a id="d-ig" href="#contact" target="_blank" class="btn-pop soc-ig py-2.5 rounded-xl text-xs font-extrabold text-center">Instagram</a>
+      <a id="d-tt" href="#contact" target="_blank" class="btn-pop soc-tt py-2.5 rounded-xl text-xs font-extrabold text-center">TikTok</a>
+      <a id="d-x" href="#contact" target="_blank" class="btn-pop soc-x py-2.5 rounded-xl text-xs font-extrabold text-center">X</a>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       5. MAIN MULTI-PAGE CONTENT
+       ===================================================================== -->
+  <main class="min-h-screen">
+
+    <!-- ======== HOME (LONG, STACKED, FULL BEAUTY EXPERIENCE) ======== -->
+    <div id="view-home" class="view-panel active">
+      <section class="zunza-bg pt-32 pb-20 lg:pt-40 lg:pb-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Bento Editorial Hero -->
+          <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-7 z-card rounded-[2.2rem] p-8 sm:p-12 flex flex-col justify-between anim-slide-l shown">
+              <div>
+                <span class="inline-block px-4 py-1.5 rounded-full bg-sun-400 text-plum-950 text-xs font-extrabold uppercase tracking-widest mb-5" data-i18n="hero_pill">✨ Tanzania's Glow Destination</span>
+                <h1 class="font-display font-extrabold text-5xl sm:text-7xl leading-[0.95] tracking-tight">
+                  <span class="text-plum-950 dark:text-sun-400">ZUNZA SHOP</span>
+                </h1>
+                <p class="font-serif italic text-2xl sm:text-3xl text-plum-600 dark:text-sun-100 mt-2">Duka la urembo na vipodozi</p>
+                <p class="mt-5 text-base sm:text-lg opacity-85 max-w-xl leading-relaxed" data-i18n="hero_copy">Skincare serums, velvet lipsticks, glowing body oils, salon haircare, and luxury fragrances—packed with love and ready to deliver across Dar es Salaam & Tanzania.</p>
+              </div>
+              <div class="mt-8 space-y-4">
+                <div class="flex flex-wrap gap-3">
+                  <a href="#home-products" class="btn-pop px-8 py-4 rounded-2xl bg-sun-400 text-plum-950 font-extrabold text-sm shadow-[0_12px_28px_rgba(255,214,10,0.55)]" data-i18n="hero_shop">Shop Cosmetics →</a>
+                  <button type="button" onclick="go('collection')" class="btn-pop px-7 py-4 rounded-2xl border-2 border-sun-400 font-extrabold text-sm" data-i18n="hero_col">Full Collection</button>
+                </div>
+                <div class="flex flex-wrap gap-2.5 pt-2">
+                  <button type="button" onclick="openWA(T[lang].wa_hi)" class="btn-pop soc-wa px-4 py-2 rounded-xl text-xs font-extrabold">WhatsApp</button>
+                  <a id="h-ig" href="#contact" target="_blank" class="btn-pop soc-ig px-4 py-2 rounded-xl text-xs font-extrabold">Instagram</a>
+                  <a id="h-tt" href="#contact" target="_blank" class="btn-pop soc-tt px-4 py-2 rounded-xl text-xs font-extrabold">TikTok</a>
+                  <a id="h-x" href="#contact" target="_blank" class="btn-pop soc-x px-4 py-2 rounded-xl text-xs font-extrabold">X</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bento Photo Grid Right -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4 anim-slide-r shown">
+              <div class="cos-card col-span-2 h-56 rounded-[1.8rem] overflow-hidden border-2 border-sun-400 relative cursor-pointer" onclick="go('gallery')">
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=85" alt="Skincare Serum" class="w-full h-full object-cover" />
+                <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-sun-400 text-plum-950 text-xs font-extrabold">Skincare Glow</span>
+              </div>
+              <div class="cos-card h-44 rounded-[1.6rem] overflow-hidden border border-sun-400/60 relative cursor-pointer" onclick="filterGo('Makeup')">
+                <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=600&q=85" alt="Lipstick Makeup" class="w-full h-full object-cover" />
+                <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-plum-950/90 text-sun-400 text-[10px] font-bold">Makeup</span>
+              </div>
+              <div class="cos-card h-44 rounded-[1.6rem] overflow-hidden border border-sun-400/60 relative cursor-pointer" onclick="filterGo('Fragrance')">
+                <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=85" alt="Perfume" class="w-full h-full object-cover" />
+                <span class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-plum-950/90 text-sun-400 text-[10px] font-bold">Fragrance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- YELLOW TICKER -->
+      <div class="bg-sun-400 text-plum-950 py-3 overflow-hidden font-display font-extrabold text-base tracking-[0.2em] uppercase">
+        <div class="ticker flex gap-10">
+          <span>✦ Zunza Shop</span><span>✦ Skincare</span><span>✦ Makeup</span><span>✦ Body Care</span><span>✦ Haircare</span><span>✦ Fragrances</span><span>✦ Fast TZ Delivery</span>
+          <span>✦ Zunza Shop</span><span>✦ Skincare</span><span>✦ Makeup</span><span>✦ Body Care</span><span>✦ Haircare</span><span>✦ Fragrances</span><span>✦ Fast TZ Delivery</span>
+        </div>
+      </div>
+
+      <!-- LONG SCROLL FULL COSMETICS CATALOG -->
+      <section id="home-products" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 anim-flip">
+            <div>
+              <p class="text-xs font-extrabold uppercase tracking-[0.25em] text-plum-600 dark:text-sun-300" data-i18n="cat_eyebrow">Original Beauty Products</p>
+              <h2 class="font-display font-extrabold text-4xl sm:text-5xl mt-1" data-i18n="cat_title">Shop All Categories</h2>
+            </div>
+            <div id="home-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+          <div id="home-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS STRIP -->
+      <section class="py-20 zunza-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-center mb-12 anim-pop" data-i18n="rev_title">Loved By Our Glow Family</h2>
+          <div class="grid md:grid-cols-3 gap-6 anim-flip">
+            <div class="z-card p-7 rounded-3xl"><p class="text-sun-400 mb-2">★★★★★</p><p class="text-sm opacity-85 mb-4" data-i18n="r1">"My Vitamin C serum cleared my dark spots in 3 weeks. Authentic and fast delivery!"</p><p class="font-display font-bold">— Neema J., Kinondoni</p></div>
+            <div class="z-card p-7 rounded-3xl"><p class="text-sun-400 mb-2">★★★★★</p><p class="text-sm opacity-85 mb-4" data-i18n="r2">"Ordered lip glosses and perfume from Zunza Shop—packaging was gorgeous."</p><p class="font-display font-bold">— Fatma S., Kariakoo</p></div>
+            <div class="z-card p-7 rounded-3xl"><p class="text-sun-400 mb-2">★★★★★</p><p class="text-sm opacity-85 mb-4" data-i18n="r3">"Best duka la urembo online. WhatsApp replies are super quick."</p><p class="font-display font-bold">— Beatrice M., Sinza</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======== DEDICATED COLLECTION PAGE ======== -->
+    <div id="view-collection" class="view-panel">
+      <section class="pt-32 pb-24 min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <h2 class="font-display font-extrabold text-4xl sm:text-5xl" data-i18n="nav_collection">Cosmetics Collection</h2>
+            <input id="col-search" type="text" placeholder="Search serum, lip gloss, perfume..." class="px-4 py-2.5 rounded-xl z-card text-sm w-full md:w-72 focus:outline-none focus:ring-2 focus:ring-sun-400" />
+          </div>
+          <div id="col-filters" class="flex gap-2 overflow-x-auto no-scrollbar pb-4 mb-8"></div>
+          <div id="col-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======== DEDICATED GALLERY PAGE ======== -->
+    <div id="view-gallery" class="view-panel">
+      <section class="pt-32 pb-24 min-h-screen zunza-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl mb-3" data-i18n="nav_gallery">Beauty Gallery</h2>
+          <p class="opacity-80 mb-10" data-i18n="gal_sub">Tap any look to order instantly on WhatsApp.</p>
+          <div id="gal-masonry" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======== DEDICATED ABOUT PAGE ======== -->
+    <div id="view-about" class="view-panel">
+      <section class="pt-32 pb-24 min-h-screen">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-center">
+          <h2 class="font-display font-extrabold text-5xl text-plum-950 dark:text-sun-400">ZUNZA SHOP</h2>
+          <p class="font-serif italic text-3xl text-plum-600 dark:text-sun-100">Duka la urembo na vipodozi</p>
+          <p class="text-base sm:text-lg opacity-85 leading-relaxed" data-i18n="about_body">We bring authentic, skin-loving cosmetics—skincare, makeup, haircare, body oils, and fine fragrances—directly to your doorstep across Tanzania. Every product is curated for glow, safety, and lasting confidence.</p>
+          <div class="grid sm:grid-cols-3 gap-5 pt-4">
+            <div class="z-card p-7 rounded-3xl"><p class="font-display text-4xl font-extrabold text-sun-400">100%</p><p class="text-xs font-bold uppercase mt-1">Original Products</p></div>
+            <div class="z-card p-7 rounded-3xl"><p class="font-display text-4xl font-extrabold text-sun-400">5+</p><p class="text-xs font-bold uppercase mt-1">Beauty Categories</p></div>
+            <div class="z-card p-7 rounded-3xl"><p class="font-display text-4xl font-extrabold text-sun-400">Fast</p><p class="text-xs font-bold uppercase mt-1">Dar & Regions</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======== DEDICATED TESTIMONIALS PAGE ======== -->
+    <div id="view-testimonials" class="view-panel">
+      <section class="pt-32 pb-24 min-h-screen zunza-bg">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 class="font-display font-extrabold text-5xl text-center mb-12" data-i18n="nav_testimonials">Client Testimonials</h2>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="z-card p-8 rounded-3xl"><p class="text-sun-400 mb-2">★★★★★</p><p class="text-sm opacity-85 mb-4" data-i18n="r1"></p><p class="font-display font-bold">— Neema J., Kinondoni</p></div>
+            <div class="z-card p-8 rounded-3xl"><p class="text-sun-400 mb-2">★★★★★</p><p class="text-sm opacity-85 mb-4" data-i18n="r2"></p><p class="font-display font-bold">— Fatma S., Kariakoo</p></div>
+            <div class="z-card p-8 rounded-3xl"><p class="text-sun-400 mb-2">★★★★★</p><p class="text-sm opacity-85 mb-4" data-i18n="r3"></p><p class="font-display font-bold">— Beatrice M., Sinza</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======== DEDICATED CONTACTS PAGE ======== -->
+    <div id="view-contact" class="view-panel">
+      <section class="pt-32 pb-24 min-h-screen">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="z-card rounded-[2rem] p-8 sm:p-12 text-center space-y-6">
+            <h2 class="font-display font-extrabold text-4xl sm:text-5xl" data-i18n="nav_contact">Contact Zunza Shop</h2>
+            <p class="opacity-85" data-i18n="con_copy">Dar es Salaam, Tanzania • Chat with us on any platform to place an order or ask about skincare recommendations.</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <button type="button" onclick="openWA(T[lang].wa_hi)" class="btn-pop soc-wa py-4 rounded-2xl font-extrabold text-sm">WhatsApp</button>
+              <a id="c-ig" href="#contact" target="_blank" class="btn-pop soc-ig py-4 rounded-2xl font-extrabold text-sm">Instagram</a>
+              <a id="c-tt" href="#contact" target="_blank" class="btn-pop soc-tt py-4 rounded-2xl font-extrabold text-sm">TikTok</a>
+              <a id="c-x" href="#contact" target="_blank" class="btn-pop soc-x py-4 rounded-2xl font-extrabold text-sm">X</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-plum-950 text-cream-50 border-t-2 border-sun-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="text-center md:text-left">
+        <p class="font-display font-extrabold text-2xl text-sun-400 leading-none">ZUNZA SHOP</p>
+        <p class="text-xs text-sun-100 mt-1">Duka la urembo na vipodozi • Tanzania</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="openWA(T[lang].wa_hi)" class="btn-pop soc-wa px-4 py-2 rounded-xl text-xs font-extrabold">WhatsApp</button>
+        <a id="f-ig" href="#contact" target="_blank" class="btn-pop soc-ig px-4 py-2 rounded-xl text-xs font-extrabold">Instagram</a>
+        <a id="f-tt" href="#contact" target="_blank" class="btn-pop soc-tt px-4 py-2 rounded-xl text-xs font-extrabold">TikTok</a>
+        <a id="f-x" href="#contact" target="_blank" class="btn-pop soc-x px-4 py-2 rounded-xl text-xs font-extrabold">X</a>
+      </div>
+      <p class="text-xs opacity-70">© <span id="yr"></span> Zunza Shop</p>
+    </div>
+  </footer>
+
+  <!-- BAG DRAWER -->
+  <div id="bag-ov" class="fixed inset-0 z-[110] hidden bg-plum-950/75 backdrop-blur-sm"></div>
+  <aside id="bag-drawer" class="fixed top-0 right-0 bottom-0 z-[120] w-full max-w-md bg-cream-50 dark:bg-plum-950 border-l-2 border-sun-400 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-sun-400/25 flex items-center justify-between">
+      <h3 class="font-display font-extrabold text-2xl" data-i18n="bag_t">Your Beauty Bag</h3>
+      <button id="bag-close" type="button" class="btn-pop w-9 h-9 rounded-xl bg-sun-400 text-plum-950 font-extrabold">✕</button>
+    </div>
+    <div id="bag-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t border-sun-400/25 space-y-3">
+      <div class="flex justify-between font-display font-extrabold text-xl">
+        <span data-i18n="total">Total</span><span id="bag-total" class="text-sun-500">TSh 0</span>
+      </div>
+      <button id="bag-send" type="button" class="btn-pop soc-wa w-full py-3.5 rounded-2xl font-extrabold text-sm" data-i18n="checkout">Checkout on WhatsApp</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[160] px-5 py-3 rounded-2xl bg-sun-400 text-plum-950 font-extrabold text-xs shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4"></div>
+
+  <!-- =====================================================================
+       EASY CONFIG: SWAP LOGO, WHATSAPP, SOCIALS & COSMETIC IMAGES ANYTIME
+       ===================================================================== -->
+  <script>
+    const SHOP_CONFIG = {
+      name: "ZUNZA SHOP",
+      logoUrl: "", // Put your logo URL here anytime
+      whatsapp: "255700000000", // Replace with real 255XXXXXXXXX number
+      currency: "TSh",
+      socials: {
+        instagram: "https://instagram.com/zunzashop",
+        tiktok: "https://tiktok.com/@zunzashop",
+        x: "https://x.com/zunzashop"
+      }
+    };
+
+    const COSMETICS = [
+      // SKINCARE
+      { id: 1, cat: "Skincare", price: 38000, name: { en: "Vitamin C Glow Serum", sw: "Serum ya Vitamin C ya Mng'aro" }, img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=85" },
+      { id: 2, cat: "Skincare", price: 45000, name: { en: "Hydra-Repair Face Cream", sw: "Krimu ya Uso ya Unyevu" }, img: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=800&q=85" },
+      { id: 3, cat: "Skincare", price: 32000, name: { en: "Gentle Foaming Cleanser", sw: "Sabuni Laini ya Uso" }, img: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=85" },
+      // MAKEUP
+      { id: 4, cat: "Makeup", price: 22000, name: { en: "Velvet Matte Lipstick Trio", sw: "Seti ya Lipstick za Velvet" }, img: "https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=85" },
+      { id: 5, cat: "Makeup", price: 48000, name: { en: "Luminous Silk Foundation", sw: "Foundation ya Mng'aro" }, img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=85" },
+      { id: 6, cat: "Makeup", price: 28000, name: { en: "Pro Brush & Glow Palette", sw: "Paleti na Brashi za Urembo" }, img: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=85" },
+      // BODY CARE
+      { id: 7, cat: "Body Care", price: 35000, name: { en: "Golden Shea Body Oil", sw: "Mafuta ya Mwili ya Shea" }, img: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=800&q=85" },
+      { id: 8, cat: "Body Care", price: 26000, name: { en: "Honey Sugar Body Scrub", sw: "Scrub ya Mwili ya Asali" }, img: "https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?auto=format&fit=crop&w=800&q=85" },
+      // HAIRCARE
+      { id: 9, cat: "Haircare", price: 30000, name: { en: "Argan Shine Hair Elixir", sw: "Mafuta ya Nywele ya Argan" }, img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=85" },
+      // FRAGRANCE
+      { id: 10, cat: "Fragrance", price: 65000, name: { en: "Sunset Amber Eau de Parfum", sw: "Pafyumu ya Kifahari" }, img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85" },
+      { id: 11, cat: "Fragrance", price: 52000, name: { en: "Floral Mist & Perfume Set", sw: "Seti ya Perfume na Body Mist" }, img: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=85" },
+      { id: 12, cat: "Skincare", price: 29000, name: { en: "Botanical Clay Glow Mask", sw: "Mask ya Uso ya Asili" }, img: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=800&q=85" }
+    ];
+
+    const T = {
+      en: {
+        nav_home: "Home", nav_collection: "Collection", nav_gallery: "Gallery", nav_about: "About", nav_testimonials: "Testimonials", nav_contact: "Contacts",
+        sw_lang: "Badili Kiswahili", sw_theme: "Dark / Light",
+        hero_pill: "✨ Tanzania's Glow Destination",
+        hero_copy: "Skincare serums, velvet lipsticks, glowing body oils, salon haircare, and luxury fragrances—packed with love and ready to deliver across Dar es Salaam & Tanzania.",
+        hero_shop: "Shop Cosmetics →", hero_col: "Full Collection",
+        cat_eyebrow: "Original Beauty Products", cat_title: "Shop All Categories",
+        rev_title: "Loved By Our Glow Family",
+        r1: "\"My Vitamin C serum cleared my dark spots in 3 weeks. Authentic and fast delivery!\"",
+        r2: "\"Ordered lip glosses and perfume from Zunza Shop—packaging was gorgeous.\"",
+        r3: "\"Best duka la urembo online. WhatsApp replies are super quick.\"",
+        gal_sub: "Tap any look to order instantly on WhatsApp.",
+        about_body: "We bring authentic, skin-loving cosmetics—skincare, makeup, haircare, body oils, and fine fragrances—directly to your doorstep across Tanzania.",
+        con_copy: "Dar es Salaam, Tanzania • Chat with us on any platform to place an order or ask about skincare recommendations.",
+        bag_t: "Your Beauty Bag", total: "Total", checkout: "Checkout on WhatsApp", empty: "Your bag is empty.", add: "+ Add to Bag",
+        wa_hi: "Hello Zunza Shop! I'd love to order cosmetics."
+      },
+      sw: {
+        nav_home: "Nyumbani", nav_collection: "Bidhaa", nav_gallery: "Picha", nav_about: "Kuhusu Sisi", nav_testimonials: "Maoni", nav_contact: "Mawasiliano",
+        sw_lang: "Switch English", sw_theme: "Giza / Mwanga",
+        hero_pill: "✨ Duka Bora la Urembo Tanzania",
+        hero_copy: "Serum za uso, lipstick za velvet, mafuta ya mwili, huduma ya nywele na pafyumu nzuri—Dar es Salaam na mikoani kote.",
+        hero_shop: "Tazama Vipodozi →", hero_col: "Makusanyo Yote",
+        cat_eyebrow: "Vipodozi Halisi", cat_title: "Aina Zote za Urembo",
+        rev_title: "Maoni ya Wateja Wetu",
+        r1: "\"Serum ya Vitamin C imesafisha uso wangu ndani ya wiki 3. Delivery ya haraka!\"",
+        r2: "\"Niliagiza lip gloss na perfume kutoka Zunza Shop—zimefungwa vizuri sana.\"",
+        r3: "\"Duka bora la urembo mtandaoni. Majibu ya WhatsApp ni ya haraka sana.\"",
+        gal_sub: "Bonyeza bidhaa yoyote kuagiza moja kwa moja WhatsApp.",
+        about_body: "Tunakuletea vipodozi halisi vya ngozi, makeup, nywele, mwili na pafyumu moja kwa moja nyumbani kwako Tanzania.",
+        con_copy: "Dar es Salaam, Tanzania • Tuandikie kupitia mtandao wowote kuweka oda au kupata ushauri wa urembo.",
+        bag_t: "Kikapu Chako", total: "Jumla", checkout: "Kamilisha Oda WhatsApp", empty: "Kikapu ni kitupu.", add: "+ Weka Kikapuni",
+        wa_hi: "Habari Zunza Shop! Ningependa kuagiza vipodozi."
+      }
+    };
+
+    let lang = "en", view = "home", cat = "All", q = "", bag = [];
+
+    // Sparkle Star Burst on Every Click (Different from previous ripple!)
+    document.addEventListener("pointerdown", (e) => {
+      for (let i = 0; i < 6; i++) {
+        const s = document.createElement("span");
+        s.className = "spark";
+        const ang = (Math.PI * 2 * i) / 6 + Math.random() * 0.4;
+        const dist = 28 + Math.random() * 34;
+        s.style.left = e.clientX + "px";
+        s.style.top = e.clientY + "px";
+        s.style.setProperty("--tx", `${Math.cos(ang) * dist}px`);
+        s.style.setProperty("--ty", `${Math.sin(ang) * dist}px`);
+        if (i % 2 === 1) s.style.background = "#9B3078";
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 650);
+      }
+    });
+
+    window.addEventListener("scroll", () => {
+      const d = document.documentElement;
+      document.getElementById("progress-fill").style.width = `${(d.scrollTop / (d.scrollHeight - d.clientHeight || 1)) * 100}%`;
+    });
+
+    window.addEventListener("load", () => {
+      document.getElementById("yr").textContent = new Date().getFullYear();
+      if (SHOP_CONFIG.logoUrl) document.getElementById("logo-slot").innerHTML = `<img src="${SHOP_CONFIG.logoUrl}" class="w-full h-full object-cover rounded-2xl"/>`;
+      ["d-ig","h-ig","c-ig","f-ig"].forEach(id => { const el=document.getElementById(id); if(el) el.href=SHOP_CONFIG.socials.instagram; });
+      ["d-tt","h-tt","c-tt","f-tt"].forEach(id => { const el=document.getElementById(id); if(el) el.href=SHOP_CONFIG.socials.tiktok; });
+      ["d-x","h-x","c-x","f-x"].forEach(id => { const el=document.getElementById(id); if(el) el.href=SHOP_CONFIG.socials.x; });
+
+      const bar = document.getElementById("shelf-bar"), pre = document.getElementById("shelf-preloader");
+      let p = 0;
+      const iv = setInterval(() => {
+        p += 14;
+        if (p >= 100) {
+          bar.style.width = "100%"; clearInterval(iv);
+          setTimeout(() => pre.classList.add("iris-out"), 380);
+        } else bar.style.width = p + "%";
+      }, 130);
+
+      applyLang(); observe();
+    });
+
+    function observe() {
+      const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("shown"); io.unobserve(x.target); } }), { threshold: 0.12 });
+      document.querySelectorAll(".anim-flip,.anim-pop,.anim-slide-l,.anim-slide-r").forEach(el => io.observe(el));
+    }
+
+    function go(next) {
+      if (next === view) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      const iris = document.getElementById("iris-transition");
+      document.getElementById("iris-label").textContent = T[lang]["nav_" + next] || next;
+      iris.classList.add("expand");
+      setTimeout(() => {
+        document.querySelectorAll(".view-panel").forEach(v => v.classList.remove("active"));
+        document.getElementById("view-" + next)?.classList.add("active");
+        view = next;
+        window.scrollTo({ top: 0, behavior: "instant" });
+        iris.classList.remove("expand");
+        setTimeout(observe, 120);
+      }, 480);
+    }
+
+    const md = document.getElementById("menu-drawer"), mo = document.getElementById("menu-ov");
+    function closeMenu() { md.classList.add("translate-x-full"); mo.classList.add("hidden"); }
+    document.getElementById("menu-open").addEventListener("click", () => { mo.classList.remove("hidden"); md.classList.remove("translate-x-full"); });
+    document.getElementById("menu-close").addEventListener("click", closeMenu);
+    mo.addEventListener("click", closeMenu);
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.getElementById("lang-btn").textContent = lang.toUpperCase();
+      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (T[lang][k]) el.textContent = T[lang][k]; });
+      renderFilters(); renderProducts(); renderGallery(); renderBag();
+    }
+    function toggleLang() { lang = lang === "en" ? "sw" : "en"; applyLang(); toast(lang === "sw" ? "Kiswahili" : "English"); }
+    function toggleTheme() { document.documentElement.classList.toggle("dark"); }
+    document.getElementById("lang-btn").addEventListener("click", toggleLang);
+    document.getElementById("theme-btn").addEventListener("click", toggleTheme);
+
+    function renderFilters() {
+      const cats = ["All", "Skincare", "Makeup", "Body Care", "Haircare", "Fragrance"];
+      const html = cats.map(c => `<button type="button" onclick="setCat('${c}')" class="btn-pop shrink-0 px-4 py-2 rounded-full text-xs font-extrabold border ${cat === c ? 'bg-sun-400 text-plum-950 border-sun-400 shadow-lg' : 'z-card'}">${c}</button>`).join("");
+      ["home-filters", "col-filters"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = html; });
+    }
+    function setCat(c) { cat = c; renderFilters(); renderProducts(); }
+    function filterGo(c) { cat = c; renderFilters(); renderProducts(); go("collection"); }
+
+    function renderProducts() {
+      const s = q.trim().toLowerCase();
+      const list = COSMETICS.filter(x => (cat === "All" || x.cat === cat) && (!s || x.name[lang].toLowerCase().includes(s) || x.cat.toLowerCase().includes(s)));
+      const html = list.map(p => `
+        <article class="cos-card z-card rounded-3xl overflow-hidden flex flex-col">
+          <div class="relative aspect-square overflow-hidden bg-plum-950">
+            <img src="${p.img}" alt="${p.name[lang]}" loading="lazy" class="w-full h-full object-cover"/>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-sun-400 text-plum-950 text-[10px] font-extrabold uppercase">${p.cat}</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-display font-bold text-lg leading-snug">${p.name[lang]}</h3>
+              <p class="font-extrabold text-plum-600 dark:text-sun-400 mt-1">${SHOP_CONFIG.currency} ${p.price.toLocaleString()}</p>
+            </div>
+            <div class="grid grid-cols-5 gap-2">
+              <button type="button" onclick="addBag(${p.id})" class="btn-pop col-span-4 py-2.5 rounded-xl bg-sun-400 text-plum-950 font-extrabold text-xs">${T[lang].add}</button>
+              <button type="button" onclick="openWA('Hello Zunza Shop! ${p.name.en} (${SHOP_CONFIG.currency} ${p.price.toLocaleString()})')" class="btn-pop soc-wa col-span-1 rounded-xl font-extrabold text-xs">WA</button>
+            </div>
+          </div>
+        </article>`).join("");
+      ["home-grid", "col-grid"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = html; });
+    }
+    const cs = document.getElementById("col-search");
+    if (cs) cs.addEventListener("input", e => { q = e.target.value; renderProducts(); });
+
+    function renderGallery() {
+      const el = document.getElementById("gal-masonry"); if (!el) return;
+      el.innerHTML = COSMETICS.map(p => `
+        <div class="cos-card rounded-2xl overflow-hidden border border-sun-400/50 cursor-pointer relative aspect-square" onclick="openWA('Hello Zunza Shop! ${p.name.en}')">
+          <img src="${p.img}" alt="${p.name[lang]}" loading="lazy" class="w-full h-full object-cover"/>
+          <div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-plum-950/90 to-transparent text-white text-xs font-bold">${p.name[lang]}</div>
+        </div>`).join("");
+    }
+
+    function addBag(id) {
+      const p = COSMETICS.find(x => x.id === id), ex = bag.find(x => x.id === id);
+      if (ex) ex.qty++; else bag.push({ ...p, qty: 1 });
+      renderBag(); toast(`✦ ${p.name[lang]}`);
+    }
+    function chQty(id, d) {
+      const it = bag.find(x => x.id === id); if (!it) return;
+      it.qty += d; if (it.qty <= 0) bag = bag.filter(x => x.id !== id);
+      renderBag();
+    }
+    function renderBag() {
+      document.getElementById("bag-num").textContent = bag.reduce((s, x) => s + x.qty, 0);
+      document.getElementById("bag-total").textContent = `${SHOP_CONFIG.currency} ${bag.reduce((s, x) => s + x.price * x.qty, 0).toLocaleString()}`;
+      const el = document.getElementById("bag-list");
+      if (!bag.length) { el.innerHTML = `<p class="text-center py-10 opacity-70 text-sm">${T[lang].empty}</p>`; return; }
+      el.innerHTML = bag.map(i => `
+        <div class="z-card rounded-2xl p-3 flex gap-3 items-center">
+          <img src="${i.img}" class="w-14 h-14 object-cover rounded-xl"/>
+          <div class="flex-1 min-w-0">
+            <p class="font-display font-bold text-sm truncate">${i.name[lang]}</p>
+            <p class="text-xs font-bold text-sun-500">${SHOP_CONFIG.currency} ${i.price.toLocaleString()}</p>
+            <div class="flex items-center gap-2 mt-1">
+              <button type="button" onclick="chQty(${i.id},-1)" class="w-6 h-6 rounded-lg border border-sun-400 text-xs font-bold">−</button>
+              <span class="text-xs font-bold">${i.qty}</span>
+              <button type="button" onclick="chQty(${i.id},1)" class="w-6 h-6 rounded-lg bg-sun-400 text-plum-950 text-xs font-bold">+</button>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+    const bd = document.getElementById("bag-drawer"), bo = document.getElementById("bag-ov");
+    document.getElementById("bag-btn").addEventListener("click", () => { bo.classList.remove("hidden"); bd.classList.remove("translate-x-full"); });
+    document.getElementById("bag-close").addEventListener("click", () => { bo.classList.add("hidden"); bd.classList.add("translate-x-full"); });
+    bo.addEventListener("click", () => { bo.classList.add("hidden"); bd.classList.add("translate-x-full"); });
+    document.getElementById("bag-send").addEventListener("click", () => {
+      if (!bag.length) return toast(T[lang].empty);
+      const txt = bag.map(i => `• ${i.name[lang]} x${i.qty} = ${SHOP_CONFIG.currency} ${(i.price*i.qty).toLocaleString()}`).join("\n");
+      openWA(`Hello ${SHOP_CONFIG.name}!\n\n${txt}`);
+    });
+
+    function openWA(msg) { window.open(`https://wa.me/${SHOP_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer"); }
+    function toast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.remove("opacity-0","translate-y-4"); t.classList.add("opacity-100","translate-y-0");
+      clearTimeout(window.__zt); window.__zt = setTimeout(() => { t.classList.add("opacity-0","translate-y-4"); t.classList.remove("opacity-100","translate-y-0"); }, 2000);
+    }
+  </script>
+</body>
+</html>
